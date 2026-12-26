@@ -17,24 +17,23 @@
 
 Follow these steps to set up and run **GoodMan Auditor** on your Linux machine or Termux:
 
-### 1. Clone the Repository
+### 1. Clone the repository
 ```bash
-git clone [https://github.com/GoodManRuto/cypher7.i0014N3.git](https://github.com/GoodManRuto/cypher7.i0014N3.git)
+git clone https://github.com/GoodManRuto/cypher7.i0014N3.git
 cd cypher7.i0014N3
+```
 
-2 Install Dependencies
-Ensure Python 3 and pip are installed on your system then run 
-
+### 2. Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
-Run the Audit Tool
-Execute the script via Python
-
+### 3. Run the audit
+```bash
 python3 goodman_audit.py
+```
 
+Run it with `sudo` to see all network connections.
 
-
-For full access to inspect restricted system file permissions and socket connections, run the script with elevated root privileges (sudo python3 goodman_audit.py)
-
-License
-This project is licensed under the MIT License  feel free to use modify and distribute it responsibly
+## License
+MIT License. Free to use, modify and distribute responsibly.

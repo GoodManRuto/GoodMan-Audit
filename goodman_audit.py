@@ -21,14 +21,19 @@ def audit_system():
 
     # 1. Open Ports Check
     print(f"{Fore.BLUE}[1] Scanning Listening Network Services:{Style.RESET_ALL}")
-    connections = psutil.net_connections(kind='inet')
-    listening = [conn for conn in connections if conn.status == 'LISTEN']
-    
-    if listening:
+    try:
+        connections = psutil.net_connections(kind='inet')
+    except (psutil.AccessDenied, PermissionError):
+        connections = None
+    listening = [conn for conn in connections or [] if conn.status == 'LISTEN']
+
+    if connections is None:
+        print(f"    {Fore.YELLOW}[!] Cannot list connections here. Try running with sudo.{Style.RESET_ALL}")
+    elif listening:
         for conn in listening:
             print(f"    - Port {conn.laddr.port} is OPEN (PID: {conn.pid})")
     else:
-        print(f"    {Fore.GREEN}[✓] No unauthorized listening ports found.{Style.RESET_ALL}")
+        print(f"    {Fore.GREEN}[✓] No listening ports found.{Style.RESET_ALL}")
 
     # 2. Critical File Permissions
     print(f"\n{Fore.BLUE}[2] Checking Critical System File Permissions:{Style.RESET_ALL}")
@@ -38,7 +43,7 @@ def audit_system():
         if os.path.exists(filepath):
             st = os.stat(filepath)
             permissions = oct(st.st_mode)[-3:]
-            if filepath == '/etc/shadow' and permissions != '600' and permissions != '640':
+            if st.st_mode & 0o022 or (filepath == '/etc/shadow' and st.st_mode & 0o007):
                 print(f"    {Fore.RED}[×] WARNING: {filepath} permissions are insecure ({permissions}){Style.RESET_ALL}")
             else:
                 print(f"    {Fore.GREEN}[✓] {filepath} permissions OK ({permissions}){Style.RESET_ALL}")
