@@ -1,6 +1,6 @@
-# cypher7.i0014N3 - System Security Auditor
+# GoodMan Auditor - System Security Auditor
 
-**cypher7.i0014N3** is a lightweight, command-line security auditing and system check tool built for Linux environments (such as Kali Linux, Ubuntu, Debian, and Termux).
+**GoodMan Auditor** is a lightweight, command-line security auditing and system check tool built for Linux environments (such as Kali Linux, Ubuntu, Debian, and Termux).
 
 ---
 
@@ -15,11 +15,11 @@
 
 ##  Installation & Usage
 
-Follow these steps to set up and run **cypher7.i0014N3** on your Linux machine or Termux:
+Follow these steps to set up and run **GoodMan Auditor** on your Linux machine or Termux:
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/Cypheeeeer7/cypher7.i0014N3.git](https://github.com/Cypheeeeer7/cypher7.i0014N3.git)
+git clone [https://github.com/GoodManRuto/cypher7.i0014N3.git](https://github.com/GoodManRuto/cypher7.i0014N3.git)
 cd cypher7.i0014N3
 
 2 Install Dependencies
@@ -30,11 +30,11 @@ pip install -r requirements.txt
 Run the Audit Tool
 Execute the script via Python
 
-python3 cypher7.py
+python3 goodman_audit.py
 
 
 
-For full access to inspect restricted system file permissions and socket connections, run the script with elevated root privileges (sudo python3 cypher7.py)
+For full access to inspect restricted system file permissions and socket connections, run the script with elevated root privileges (sudo python3 goodman_audit.py)
 
 License
 This project is licensed under the MIT License  feel free to use modify and distribute it responsibly
