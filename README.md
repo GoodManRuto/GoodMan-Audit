@@ -19,8 +19,8 @@ Follow these steps to set up and run **GoodMan Auditor** on your Linux machine o
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/GoodManRuto/cypher7.i0014N3.git
-cd cypher7.i0014N3
+git clone https://github.com/GoodManRuto/GoodMan-Audit.git
+cd GoodMan-Audit
 ```
 
 ### 2. Install dependencies
